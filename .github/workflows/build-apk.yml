@@ -1,9 +1,11 @@
-# Tùy chọn: build APK trên GitHub (không cần cài Android Studio).
-# Đưa thư mục này lên một kho GitHub, vào tab Actions > Build APK > Run workflow, chờ xong rồi tải "TueQuangLop4-apk".
+# Build APK trên GitHub. Mỗi lần có thay đổi trong kho, GitHub tự build và đăng APK lên mục Releases.
+# Link tải bản mới nhất: https://github.com/<tài khoản>/<kho>/releases/latest/download/TueQuangLop4.apk
 name: Build APK
 on:
   workflow_dispatch:
   push:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +19,15 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle assembleRelease --no-daemon
+      - run: cp app/build/outputs/apk/release/*.apk TueQuangLop4.apk
       - uses: actions/upload-artifact@v4
         with:
           name: TueQuangLop4-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: TueQuangLop4.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Tuệ Quang học tốt lớp 4 – bản ${{ github.run_number }}
+          body: Tải tệp TueQuangLop4.apk bên dưới, mở trên điện thoại Android để cài đặt.
+          files: TueQuangLop4.apk
+          make_latest: true
