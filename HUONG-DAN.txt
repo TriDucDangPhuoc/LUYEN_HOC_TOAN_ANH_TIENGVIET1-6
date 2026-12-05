@@ -1,0 +1,37 @@
+TUỆ QUANG HỌC TỐT LỚP 4 – BẢN ANDROID
+=====================================
+Thư mục này là dự án Android Studio hoàn chỉnh. Build một lần để có tệp cài đặt .apk.
+
+CÁCH 1 – DÙNG ANDROID STUDIO TRÊN WINDOWS (khuyên dùng)
+1. Tải và cài Android Studio: https://developer.android.com/studio (bấm Next đến hết, chọn Standard).
+2. Giải nén TueQuang-Lop4-Android-Project.zip ra một thư mục, ví dụ D:\HSCANHAN\TQ\App\TueQuangLop4
+   (đường dẫn nên không có dấu tiếng Việt và dấu cách).
+3. Mở Android Studio > Open > chọn thư mục TueQuangLop4 > OK > Trust Project.
+4. Chờ thanh trạng thái dưới cùng chạy xong (lần đầu tải Gradle và Android SDK, mất 5–15 phút, cần mạng).
+   Nếu hiện thông báo đề nghị nâng cấp "Android Gradle Plugin", có thể bấm "Upgrade" hoặc bỏ qua đều được.
+5. Menu Build > Generate App Bundles or APKs > Generate APKs
+   (bản cũ: Build > Build Bundle(s) / APK(s) > Build APK(s)).
+6. Khi hiện thông báo "APK(s) generated successfully", bấm "locate".
+   Tệp nằm ở: app\build\outputs\apk\debug\app-debug.apk
+   Đổi tên thành TueQuangLop4.apk cho dễ nhận.
+
+CÁCH 2 – BUILD TRÊN GITHUB (không cần cài Android Studio)
+1. Tạo một kho (repository) mới trên GitHub, tải toàn bộ nội dung thư mục này lên (cả thư mục .github).
+2. Vào tab Actions > Build APK > Run workflow.
+3. Chờ khoảng 5 phút, mở lần chạy vừa xong > mục Artifacts > tải "TueQuangLop4-apk" (tệp zip chứa .apk).
+
+CÀI LÊN ĐIỆN THOẠI
+1. Gửi tệp .apk sang điện thoại (Zalo "Truyền file", Google Drive hoặc cáp USB).
+2. Mở tệp trên điện thoại > Android hỏi quyền "Cài ứng dụng không rõ nguồn gốc" > Cài đặt > cho phép > quay lại bấm Cài đặt.
+3. Nếu Google Play Protect cảnh báo, bấm "Thông tin chi tiết" > "Vẫn cài đặt".
+4. Biểu tượng "Tuệ Quang lớp 4" xuất hiện trên màn hình chính.
+
+SỬ DỤNG
+- Nút Quay lại (Back) đang trong bài học: lưu bài và về trang chủ. Ở trang chủ: thoát app.
+- Tiến độ lưu trong app. Gỡ app sẽ mất tiến độ, nên thỉnh thoảng vào Góc phụ huynh > "Gửi tệp sao lưu"
+  để gửi sang Zalo hoặc Drive. Khôi phục: Góc phụ huynh > Khôi phục > chọn tệp > Nhập dữ liệu.
+
+CẬP NHẬT NỘI DUNG
+- Toàn bộ nội dung app nằm ở app\src\main\assets\index.html.
+  Thay tệp này bằng bản mới, tăng versionCode trong app\build.gradle (ví dụ 1 -> 2), build lại và cài đè:
+  tiến độ của Quang được giữ nguyên.
