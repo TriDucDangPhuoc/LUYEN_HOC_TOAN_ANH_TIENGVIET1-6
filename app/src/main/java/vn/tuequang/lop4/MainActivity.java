@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -20,12 +21,15 @@ import android.widget.FrameLayout;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
-/** Tuệ Quang học tốt lớp 4 – bản Android: hiển thị app (assets/index.html) trong WebView. */
+/** Giúp con học tốt mỗi ngày – bản Android: hiển thị app (assets/index.html) trong WebView. */
 public class MainActivity extends Activity {
     private static final int PICK_FILE = 41;
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,6 +51,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setMediaPlaybackRequiresUserGesture(true);
 
+        tts = new TextToSpeech(this, status -> ttsReady = (status == TextToSpeech.SUCCESS));
         web.addJavascriptInterface(new Bridge(), "TQAndroid");
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -106,12 +111,25 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (tts != null) tts.shutdown();
         if (web != null) web.destroy();
         super.onDestroy();
     }
 
     /** Cầu nối gọi từ trang web: gửi tệp sao lưu sang Zalo, Drive, Gmail... */
     private class Bridge {
+        /** Đọc to câu hỏi bằng giọng đọc của điện thoại (tiếng Việt hoặc tiếng Anh). */
+        @JavascriptInterface
+        public void speak(String text, String lang) {
+            runOnUiThread(() -> {
+                if (!ttsReady || text == null) return;
+                boolean en = "en".equals(lang);
+                tts.setLanguage(en ? Locale.US : new Locale("vi", "VN"));
+                tts.setSpeechRate(en ? 0.85f : 0.9f);
+                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "cau-hoi");
+            });
+        }
+
         @JavascriptInterface
         public void shareBackup(String json, String fileName) {
             runOnUiThread(() -> {
