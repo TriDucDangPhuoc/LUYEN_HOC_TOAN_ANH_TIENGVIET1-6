@@ -27,7 +27,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Tuệ Quang học tốt lớp 4 – bản ${{ github.run_number }}
+          name: Giúp con học tốt mỗi ngày – bản ${{ github.run_number }}
           body: Tải tệp TueQuangLop4.apk bên dưới, mở trên điện thoại Android để cài đặt.
           files: TueQuangLop4.apk
           make_latest: true
