@@ -4,6 +4,13 @@
     <!-- Chỉ dùng để tải phông chữ đẹp hơn; app vẫn chạy khi không có mạng. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Để dùng giọng đọc (Text-to-Speech) của điện thoại trên Android 11 trở lên. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
