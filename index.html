@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giúp con học tốt mỗi ngày – đã chuyển sang địa chỉ mới</title>
+<meta http-equiv="refresh" content="2;url=https://triducdangphuoc.github.io/LUYEN_HOC_TOAN_ANH_TIENGVIET1-9/">
+<link rel="canonical" href="https://triducdangphuoc.github.io/LUYEN_HOC_TOAN_ANH_TIENGVIET1-9/">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f8ff;color:#16203a;text-align:center;padding:24px}
+.box{max-width:460px;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 8px 30px rgba(20,40,90,.12)}
+h1{font-size:1.35rem;margin:0 0 10px}p{line-height:1.5;margin:8px 0}
+a.btn{display:inline-block;margin-top:14px;padding:14px 22px;border-radius:14px;background:#1f6feb;color:#fff;font-weight:700;text-decoration:none}
+small{color:#5b6475}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Giúp con học tốt mỗi ngày</h1>
+<p>Ứng dụng đã chuyển sang địa chỉ mới (lớp 1–9). Đang tự chuyển trang…</p>
+<a class="btn" id="go" href="https://triducdangphuoc.github.io/LUYEN_HOC_TOAN_ANH_TIENGVIET1-9/">Mở ứng dụng</a>
+<p><small>Tiến độ học của các con vẫn được giữ nguyên. Nếu đã cài app lên màn hình chính, bố mẹ nên xóa biểu tượng cũ và cài lại từ địa chỉ mới.</small></p>
+</div>
+<script>
+(function(){
+  var OLD='/LUYEN_HOC_TOAN_ANH_TIENGVIET1-6', NEW='/LUYEN_HOC_TOAN_ANH_TIENGVIET1-9';
+  var p=location.pathname, i=p.indexOf(OLD), rest=i>=0?p.slice(i+OLD.length):'/';
+  if(!rest||rest==='/index.html'||rest==='/404.html')rest='/';
+  var url='https://triducdangphuoc.github.io'+NEW+rest+location.search+location.hash;
+  document.getElementById('go').href=url;
+  function go(){location.replace(url)}
+  try{
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.getRegistrations().then(function(rs){
+        rs.forEach(function(r){if(r.scope.indexOf(OLD+'/')>=0)r.unregister()});
+      }).catch(function(){}).then(go);
+      setTimeout(go,1500);
+    } else go();
+  }catch(e){go()}
+})();
+</script>
+</body>
+</html>
